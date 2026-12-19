@@ -1,4 +1,4 @@
-name = "notion-heatmap"
+name = "notion-todo-heatmap"
 main = "worker.js"
 compatibility_date = "2024-01-01"
 

@@ -1,4 +1,4 @@
-# Notion Heatmap
+# Notion Todo Heatmap
 
 A Cloudflare Worker that serves a 20-week, GitHub-style heatmap of completed Notion tasks with a streak badge, as one HTML page with no JavaScript. Its settings and counting rules live in [README.md](README.md) only.
 

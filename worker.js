@@ -1,4 +1,4 @@
-// Notion Heatmap: a Cloudflare Worker that serves a 20-week grid of completed Notion tasks.
+// Notion Todo Heatmap: a Cloudflare Worker that serves a 20-week grid of completed Notion tasks.
 // Secrets (npx wrangler secret put …): NOTION_TOKEN, NOTION_DB_ID, CHART_KEY (the page needs ?key=CHART_KEY).
 // Settings: [vars] in wrangler.toml, described in the README.
 

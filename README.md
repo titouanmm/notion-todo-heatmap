@@ -1,10 +1,10 @@
-# Notion Heatmap
+# Notion Todo Heatmap
 
 **Your Notion productivity on your iPhone home screen.** A GitHub-style heatmap and streak of the tasks you complete, seen every time you unlock your phone, and in your Notion page.
 
 <p>
-  <img src="docs/notion.png" alt="The heatmap embedded above a Notion task database" width="66%">
-  <img src="docs/iphone.png" alt="The same heatmap in the Notion iPhone app" width="32%">
+  <img src="docs/home-screen.png" alt="The heatmap as a widget on an iPhone home screen" width="32%">
+  <img src="docs/notion.png" alt="The same heatmap embedded above a Notion task database" width="66%">
 </p>
 
 - **Outside Notion.** A Notion template only shows when you open Notion. This is a web page, so it also works as a home-screen widget, where a streak actually pulls you back.
@@ -14,7 +14,7 @@
 
 ## Setup (about 5 minutes)
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/titouanmm/notion-heatmap)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/titouanmm/notion-todo-heatmap)
 
 The button does steps 3 and 4 for you. By hand:
 
@@ -28,7 +28,7 @@ The button does steps 3 and 4 for you. By hand:
    npx wrangler secret put CHART_KEY      # any random string: it keeps your page private
    npx wrangler deploy
    ```
-4. **Show it.** Open `https://notion-heatmap.<you>.workers.dev/?key=<CHART_KEY>`. If a setting is wrong, the page tells you which property names your database has.
+4. **Show it.** Open `https://notion-todo-heatmap.<you>.workers.dev/?key=<CHART_KEY>`. If a setting is wrong, the page tells you which property names your database has.
    - **Notion:** type `/embed` on your page and paste the URL.
    - **iPhone:** add a web widget with an app such as Web Widget and paste the URL.
 

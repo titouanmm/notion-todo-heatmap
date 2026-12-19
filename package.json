@@ -1,5 +1,5 @@
 {
-  "name": "notion-heatmap",
+  "name": "notion-todo-heatmap",
   "description": "Your Notion productivity on your iPhone home screen: a GitHub-style heatmap and streak of your completed tasks.",
   "private": true,
   "type": "module",
