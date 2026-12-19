@@ -119,15 +119,16 @@ function page(days, start, today) {
   }
   .streak { font-size: 16px; font-weight: 700; white-space: nowrap; }
   .weeks { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 13px); grid-auto-columns: 13px; gap: 3px; }
-  .cell { position: relative; border-radius: 2.5px; border: 1px solid rgba(27,31,36,0.06); }
-  .cell:hover, .cell:focus { border-color: #0969da; outline: none; }
+  .cell { position: relative; border-radius: 2.5px; border: 1px solid rgba(27,31,36,0.06); outline: none; }
+  /* One bubble at a time: the cell under the pointer or finger wins over the last tapped (focused) one. */
+  .cell:hover, .weeks:not(:has(.cell:hover)) .cell:focus { border-color: #0969da; }
   .cell.future { border: 1px dashed #d1d9e0; }
   .tip {
     display: none; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
     z-index: 1; pointer-events: none; white-space: nowrap; background: #fff; border: 1px solid #d1d9e0;
     border-radius: 8px; padding: 8px 12px; font-size: 12px; color: #656d76; box-shadow: 0 4px 16px rgba(0,0,0,.1);
   }
-  .cell:hover .tip, .cell:focus .tip { display: block; } /* focus: a tap on a phone */
+  .cell:hover .tip, .weeks:not(:has(.cell:hover)) .cell:focus .tip { display: block; }
   /* Edge columns: the bubble sticks to the grid's side. With no top/bottom set, it keeps the cell's height. */
   .weeks { position: relative; }
   .l, .r { position: static; }
