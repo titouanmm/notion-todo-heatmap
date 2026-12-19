@@ -12,13 +12,40 @@
   "cloudflare": {
     "bindings": {
       "NOTION_TOKEN": {
-        "description": "Create an [internal integration](https://www.notion.so/profile/integrations), copy its secret, then connect it to your database (••• → Connections)."
+        "description": "**Required.** Create an [internal integration](https://www.notion.so/profile/integrations) and copy its secret. Then open your task database, click **••• → Connections** and add the integration, or it cannot read your tasks."
       },
       "NOTION_DB_ID": {
-        "description": "The 32-character ID in your database's URL, before `?v=`."
+        "description": "**Required.** Open your task database as a full page. The ID is the 32 characters in its URL, before `?v=`."
       },
       "CHART_KEY": {
-        "description": "Any random string, e.g. `openssl rand -hex 16`. Your page URL ends with `?key=` and this value."
+        "description": "**Required.** Any random string, e.g. from `openssl rand -hex 16`. It keeps your page private: its URL ends with `?key=` and this value."
+      },
+      "DONE_PROPERTY": {
+        "description": "The name of the column that marks a task done. It can be a status, select or checkbox column."
+      },
+      "DONE_VALUE": {
+        "description": "The option in that column that means done, e.g. `Done` or `Completed`. Ignored for a checkbox."
+      },
+      "DATE_PROPERTY": {
+        "description": "Optional. A date column that holds the day a task was done. Empty: a task counts on the day it was last edited."
+      },
+      "WEIGHT_PROPERTY": {
+        "description": "Optional. A select column that makes some tasks count more, e.g. `Priority`. Empty: every task counts 1."
+      },
+      "WEIGHTS": {
+        "description": "The weight of each option of that column, e.g. `{\"High\": 3, \"Medium\": 2}`. Other options count 1."
+      },
+      "FORGIVEN_DAYS": {
+        "description": "How many empty days in a row the streak forgives. `0` = a strict streak."
+      },
+      "TIMEZONE": {
+        "description": "Your [time zone](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), e.g. `America/New_York` or `Europe/Paris`."
+      },
+      "DAY_START_HOUR": {
+        "description": "The hour your day starts, 0 to 23. With `4`, a task done at 2 a.m. counts for the day before."
+      },
+      "LOCALE": {
+        "description": "The language of the month, weekday and date labels, e.g. `en-US`, `fr-FR`, `de-DE`."
       }
     }
   }

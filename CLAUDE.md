@@ -8,7 +8,7 @@ A Cloudflare Worker that serves a 20-week, GitHub-style heatmap of completed Not
 | Settings | `wrangler.toml` `[vars]`, `settings()` in `worker.js` | README "Settings" |
 | Tests | `test.mjs` | `npm test` (fake Notion, fixed clock) |
 | Secrets | CLI only | `npx wrangler secret put NOTION_TOKEN` (also `NOTION_DB_ID`, `CHART_KEY`) |
-| Deploy | CLI only | `npx wrangler deploy` |
+| Deploy | CLI only | The author's worker: `npx wrangler deploy -c wrangler.local.toml` (git-ignored, his settings). Plain `wrangler deploy` would replace them with the defaults |
 
 ## Rules
 

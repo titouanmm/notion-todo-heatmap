@@ -2,13 +2,14 @@ name = "notion-todo-heatmap"
 main = "worker.js"
 compatibility_date = "2024-01-01"
 
-# Settings: see the README. Delete a line to use its default.
+# Settings: see the README. The values below fit Notion's default task template.
 [vars]
-TIMEZONE = "Europe/Paris"
-DAY_START_HOUR = "4"
-FORGIVEN_DAYS = "1"
 DONE_PROPERTY = "Status"
-DONE_VALUE = "Completed"
-WEIGHT_PROPERTY = "Priority"
-WEIGHTS = '{"I": 3, "II": 2}'
-LOCALE = "fr-FR"
+DONE_VALUE = "Done"
+DATE_PROPERTY = ""
+WEIGHT_PROPERTY = ""
+WEIGHTS = "{}"
+FORGIVEN_DAYS = "1"
+TIMEZONE = "UTC"
+DAY_START_HOUR = "0"
+LOCALE = "en-US"

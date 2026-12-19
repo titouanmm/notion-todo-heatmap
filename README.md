@@ -34,7 +34,7 @@ The button asks for the secrets of steps 1 and 2 and every [setting](#settings) 
 
 ## Settings
 
-Set them under `[vars]` in `wrangler.toml`. The file in this repo holds the author's setup as an example.
+Set them under `[vars]` in `wrangler.toml`, or on the deploy button's page. The defaults fit Notion's default task template.
 
 | Setting | Default | What it does |
 |---|---|---|
