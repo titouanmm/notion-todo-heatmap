@@ -15,6 +15,7 @@ function settings(env) {
     weightProp: env.WEIGHT_PROPERTY || "",
     weights: JSON.parse(env.WEIGHTS || "{}"), // option name -> weight; any other option, or none: 1
     locale: env.LOCALE || "en-US",
+    forgiven: Number(env.FORGIVEN_DAYS ?? 1),
   };
 }
 
@@ -79,19 +80,20 @@ async function fetchDays(env, s, since) {
   return days;
 }
 
-// Days with a task, counted back from today. One empty day is forgiven; a second one in a row
-// ends the streak. An empty today is not over yet, so it is skipped.
-function streak(past) {
+// Days with a task, counted back from today. Up to `forgiven` empty days in a row are skipped;
+// one more ends the streak. An empty today is not over yet, so it is skipped.
+function streak(past, forgiven) {
   let i = past.length - 1;
   const todayEmpty = !past[i].count;
   if (todayEmpty) i--;
-  const yesterdayEmpty = !past[i].count;
   let n = 0;
   let gap = 0;
+  let lead = -1; // empty days between yesterday and the latest task
   for (; i >= 0; i--) {
-    if (past[i].count) { n++; gap = 0; } else if (++gap === 2) break;
+    if (past[i].count) { if (lead < 0) lead = gap; n++; gap = 0; } else if (++gap > forgiven) break;
   }
-  const state = n === 0 ? "lost" : todayEmpty && yesterdayEmpty ? "warn" : "ok";
+  // Amber: if today stays empty, the streak ends tomorrow.
+  const state = n === 0 ? "lost" : todayEmpty && lead === forgiven ? "warn" : "ok";
   return { text: Math.min(n, 99), state }; // 2 digits at most, to keep the label column narrow
 }
 
@@ -103,7 +105,7 @@ function page(days, start, today, s) {
   const past = cells.filter((c) => !c.future);
   const best = Math.max(1, ...past.map((c) => c.score));
   const weighted = Boolean(s.weightProp);
-  const { text, state } = streak(past);
+  const { text, state } = streak(past, s.forgiven);
 
   const months = [];
   for (let w = 0; w < WEEKS; w++) {

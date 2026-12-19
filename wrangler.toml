@@ -6,6 +6,7 @@ compatibility_date = "2024-01-01"
 [vars]
 TIMEZONE = "Europe/Paris"
 DAY_START_HOUR = "4"
+FORGIVEN_DAYS = "1"
 DONE_PROPERTY = "Status"
 DONE_VALUE = "Completed"
 WEIGHT_PROPERTY = "Priority"

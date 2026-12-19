@@ -9,8 +9,8 @@
 
 - **Outside Notion.** A Notion template only shows when you open Notion. This is a web page, so it also works as a home-screen widget, where a streak actually pulls you back.
 - **Nothing to log.** It reads the task database you already use. Tick a task done; the day turns green.
-- **A streak 🔥 that forgives** one empty day, and turns amber when today is your last chance.
-- Weights for important tasks, light and dark mode, your time zone and language. Free on Cloudflare, ~200 lines, no dependencies.
+- **A streak 🔥 that forgives** empty days (1 by default), and turns amber when today is your last chance.
+- Optional weights for important tasks, light and dark mode, your time zone and language. Free on Cloudflare, ~200 lines, no dependencies.
 
 ## Setup (about 5 minutes)
 
@@ -38,11 +38,12 @@ Set them under `[vars]` in `wrangler.toml`. The file in this repo holds the auth
 
 | Setting | Default | What it does |
 |---|---|---|
-| `DONE_PROPERTY` | `Status` | The property that marks a task done: a status, select or checkbox |
-| `DONE_VALUE` | `Done` | The option that means done (not used for a checkbox) |
+| `DONE_PROPERTY` | `Status` | The name of the column that marks a task done: a status, select or checkbox column |
+| `DONE_VALUE` | `Done` | The option in that column that means done, e.g. `Completed` (not used for a checkbox) |
 | `DATE_PROPERTY` | *(none)* | A date property that holds the day a task was done. Without it, a task counts on the day it was last edited |
-| `WEIGHT_PROPERTY` | *(none)* | A select property that makes some tasks count more, e.g. `Priority` |
+| `WEIGHT_PROPERTY` | *(none)* | A select column that makes some tasks count more, e.g. `Priority`. Without it, every task counts 1 |
 | `WEIGHTS` | `{}` | The weight of each option, e.g. `{"High": 3, "Medium": 2}`. Other options count 1 |
+| `FORGIVEN_DAYS` | `1` | How many empty days in a row the streak forgives. `0` = a strict streak |
 | `TIMEZONE` | `UTC` | Your [time zone](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones), e.g. `America/New_York` |
 | `DAY_START_HOUR` | `0` | The hour your day starts. `4` puts work done at 2 a.m. on the day before |
 | `LOCALE` | `en-US` | The language of the month, weekday and date labels, e.g. `fr-FR` |
@@ -50,13 +51,15 @@ Set them under `[vars]` in `wrangler.toml`. The file in this repo holds the auth
 ## How it counts
 
 - A day's colour is its weight compared to your best day in the 20 weeks.
-- The streak counts days with at least one task, back from today. One empty day is forgiven; two in a row end it. An empty today never breaks it, but the number turns amber when yesterday was empty too.
+- The streak counts days with at least one task, back from today. `FORGIVEN_DAYS` empty days in a row are skipped; one more ends it. An empty today never breaks it, but the number turns amber when today is the last day to save it.
 - With no `DATE_PROPERTY`, editing an old completed task moves it to today. Add a date property (Notion automations can fill it when the status changes) if that matters to you.
 - The page is cached for 5 minutes.
 
 ## Development
 
 `npm test` runs the tests against a fake Notion with a fixed clock. `npx wrangler dev` serves the page locally, with the secrets in a `.dev.vars` file (see `.dev.vars.example`).
+
+Hope it helps you keep the streak going! Ideas and issues are welcome.
 
 ## License
 

@@ -67,6 +67,15 @@ test("weights: I = 3, II = 2, others 1", async () => {
   assert.match(r.html, /<b>4 tasks · weight 7<\/b> sam\. 19 déc\./);
 });
 
+test("FORGIVEN_DAYS sets how many empty days in a row are skipped", async () => {
+  const two = { ...env, FORGIVEN_DAYS: "2" };
+  assert.equal((await render([at(19), at(16)], { config: two })).streak, "2");
+  const last = await render([at(16)], { config: two }); // 17 and 18 empty: today must count
+  assert.deepEqual([last.streak, last.state], ["1", "warn"]);
+  const none = { ...env, FORGIVEN_DAYS: "0" };
+  assert.equal((await render([at(19), at(18), at(16)], { config: none })).streak, "2");
+});
+
 test("a long streak shows 99", async () => {
   const days = Array.from({ length: 200 }, (_, i) => [new Date(Date.parse(SAT_18H) - i * 86_400_000).toISOString()]);
   const r = await render(days);
