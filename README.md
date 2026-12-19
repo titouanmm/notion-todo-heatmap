@@ -59,7 +59,7 @@ Set them under `[vars]` in `wrangler.toml`. The file in this repo holds the auth
 
 `npm test` runs the tests against a fake Notion with a fixed clock. `npx wrangler dev` serves the page locally, with the secrets in a `.dev.vars` file (see `.dev.vars.example`).
 
-Hope it helps you keep the streak going! Ideas and issues are welcome.
+Hope this helps!
 
 ## License
 
