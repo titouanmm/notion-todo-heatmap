@@ -1,15 +1,16 @@
 # Notion Heatmap
 
-A GitHub-style heatmap of the tasks you complete in Notion, with a streak counter. It runs as one small Cloudflare Worker (free plan) and shows inside your Notion page or as an iPhone widget.
+**Your Notion productivity on your iPhone home screen.** A GitHub-style heatmap and streak of the tasks you complete, seen every time you unlock your phone, and in your Notion page.
 
 <p>
   <img src="docs/notion.png" alt="The heatmap embedded above a Notion task database" width="66%">
   <img src="docs/iphone.png" alt="The same heatmap in the Notion iPhone app" width="32%">
 </p>
 
-- 20 weeks of days, coloured by how much you got done. Tap or hover a day to see its tasks.
-- A streak 🔥 that forgives one empty day, and turns amber when today is your last chance.
-- Light and dark mode. No JavaScript on the page, no dependencies, ~200 lines.
+- **Outside Notion.** A Notion template only shows when you open Notion. This is a web page, so it also works as a home-screen widget, where a streak actually pulls you back.
+- **Nothing to log.** It reads the task database you already use. Tick a task done; the day turns green.
+- **A streak 🔥 that forgives** one empty day, and turns amber when today is your last chance.
+- Weights for important tasks, light and dark mode, your time zone and language. Free on Cloudflare, ~200 lines, no dependencies.
 
 ## Setup (about 5 minutes)
 

@@ -1,6 +1,6 @@
 {
   "name": "notion-heatmap",
-  "description": "A GitHub-style heatmap and streak of your completed Notion tasks, on a Cloudflare Worker.",
+  "description": "Your Notion productivity on your iPhone home screen: a GitHub-style heatmap and streak of your completed tasks.",
   "private": true,
   "type": "module",
   "scripts": {
