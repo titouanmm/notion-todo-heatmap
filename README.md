@@ -16,7 +16,7 @@
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/titouanmm/notion-todo-heatmap)
 
-The button does steps 3 and 4 for you. By hand:
+The button asks for the secrets of steps 1 and 2 and every [setting](#settings) on one page, then deploys: skip to step 4. By hand:
 
 1. **Notion token.** Create an [internal integration](https://www.notion.so/profile/integrations) and copy its secret. Open your task database, then **••• → Connections**, and add the integration.
 2. **Database ID.** Copy the 32 characters in the database's URL, before `?v=`.
