@@ -1,0 +1,3 @@
+NOTION_TOKEN= # Notion internal integration secret
+NOTION_DB_ID= # 32-character ID in the database URL
+CHART_KEY= # any random string, e.g. openssl rand -hex 16

@@ -1,9 +1,25 @@
 {
+  "name": "notion-heatmap",
+  "description": "A GitHub-style heatmap and streak of your completed Notion tasks, on a Cloudflare Worker.",
+  "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test"
   },
   "devDependencies": {
     "wrangler": "^4.87.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "NOTION_TOKEN": {
+        "description": "Create an [internal integration](https://www.notion.so/profile/integrations), copy its secret, then connect it to your database (••• → Connections)."
+      },
+      "NOTION_DB_ID": {
+        "description": "The 32-character ID in your database's URL, before `?v=`."
+      },
+      "CHART_KEY": {
+        "description": "Any random string, e.g. `openssl rand -hex 16`. Your page URL ends with `?key=` and this value."
+      }
+    }
   }
 }
