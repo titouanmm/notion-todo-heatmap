@@ -85,14 +85,16 @@ function page(days, start, today) {
     months.push({ w, m });
   }
 
-  const cellHTML = (c) => {
+  const cellHTML = (c, i) => {
     if (c.future) return '<div class="cell future"></div>';
     const date = new Date(Date.parse(c.key)).toLocaleDateString("fr-FR", {
       timeZone: "UTC", weekday: "short", day: "numeric", month: "short",
     });
     const what = c.count ? `${c.count} task${c.count > 1 ? "s" : ""} · weight ${c.score}` : "No activity";
     const level = Math.ceil((4 * c.score) / best);
-    return `<div class="cell" style="background:${COLORS[level]}"><span class="tip"><b>${what}</b> ${date}</span></div>`;
+    // A bubble is ~180 px wide: centred on the 2 first or 5 last columns, it would leave a ~390 px page.
+    const side = i < 14 ? " l" : i >= 105 ? " r" : "";
+    return `<div class="cell${side}" tabindex="0" style="background:${COLORS[level]}"><span class="tip"><b>${what}</b> ${date}</span></div>`;
   };
 
   return `<!DOCTYPE html>
@@ -118,14 +120,16 @@ function page(days, start, today) {
   .streak { font-size: 16px; font-weight: 700; white-space: nowrap; }
   .weeks { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 13px); grid-auto-columns: 13px; gap: 3px; }
   .cell { position: relative; border-radius: 2.5px; border: 1px solid rgba(27,31,36,0.06); }
-  .cell:hover { border-color: #0969da; }
+  .cell:hover, .cell:focus { border-color: #0969da; outline: none; }
   .cell.future { border: 1px dashed #d1d9e0; }
   .tip {
     display: none; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
     z-index: 1; pointer-events: none; white-space: nowrap; background: #fff; border: 1px solid #d1d9e0;
     border-radius: 8px; padding: 8px 12px; font-size: 12px; color: #656d76; box-shadow: 0 4px 16px rgba(0,0,0,.1);
   }
-  .cell:hover .tip { display: block; }
+  .cell:hover .tip, .cell:focus .tip { display: block; } /* focus: a tap on a phone */
+  .l .tip { left: 0; transform: none; }
+  .r .tip { left: auto; right: 0; transform: none; }
   .tip b { color: #1f2328; font-weight: 600; margin-right: 6px; }
 </style>
 </head>
