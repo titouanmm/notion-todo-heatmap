@@ -18,7 +18,7 @@ async function render(tasks, now = SAT_18H, key = "k") {
   };
   const res = await worker.fetch(new Request(`https://x/?key=${key}`), env);
   const html = await res.text();
-  const [, color, streak] = html.match(/class="streak[^"]*" style="color:(#\w+)">([^<]+)</) ?? [];
+  const [, color, streak] = html.match(/class="streak" style="color:(#\w+)">(\d+)/) ?? [];
   return { res, html, color, streak };
 }
 const at = (day, hour = "11:00") => [`2026-12-${day}T${hour}:00Z`]; // 11:00 UTC = noon in Paris
@@ -55,13 +55,13 @@ test("before 04:00 today is still the day before", async () => {
 
 test("weights: I = 3, II = 2, others 1", async () => {
   const r = await render([[at(19)[0], "I"], [at(19)[0], "II"], [at(19)[0], "III"], at(19)]);
-  assert.match(r.html, /title="4 tasks · weight 7 · sam\. 19 déc\."/);
+  assert.match(r.html, /<b>4 tasks · weight 7<\/b> sam\. 19 déc\./);
 });
 
-test("a streak that reaches the first day of the grid gets a +", async () => {
+test("a long streak shows 99", async () => {
   const days = Array.from({ length: 200 }, (_, i) => [new Date(Date.parse(SAT_18H) - i * 86_400_000).toISOString()]);
   const r = await render(days);
-  assert.equal(r.streak, "139+"); // Mon 3 Aug to Sat 19 Dec
+  assert.equal(r.streak, "99");
 });
 
 test("no tasks: an empty grid and a red 0", async () => {

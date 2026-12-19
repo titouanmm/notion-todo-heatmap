@@ -65,7 +65,7 @@ function streak(past) {
     if (past[i].count) { n++; gap = 0; } else if (++gap === 2) break;
   }
   const color = n === 0 ? "#c0392b" : todayEmpty && yesterdayEmpty ? "#cb9434" : "#1f2328";
-  return { text: n + (i < 0 && n ? "+" : ""), color }; // "+": the streak may go back past the grid
+  return { text: Math.min(n, 99), color }; // 2 digits at most, to keep the label column narrow
 }
 
 function page(days, start, today) {
@@ -92,7 +92,7 @@ function page(days, start, today) {
     });
     const what = c.count ? `${c.count} task${c.count > 1 ? "s" : ""} · weight ${c.score}` : "No activity";
     const level = Math.ceil((4 * c.score) / best);
-    return `<div class="cell" style="background:${COLORS[level]}" title="${what} · ${date}"></div>`;
+    return `<div class="cell" style="background:${COLORS[level]}"><span class="tip"><b>${what}</b> ${date}</span></div>`;
   };
 
   return `<!DOCTYPE html>
@@ -102,7 +102,7 @@ function page(days, start, today) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Activity</title>
 <style>
-  :root { --labels: 46px; }
+  :root { --labels: 40px; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     background: #fff; color: #1f2328; padding: 16px;
@@ -116,18 +116,23 @@ function page(days, start, today) {
     width: var(--labels); flex-shrink: 0; font-size: 10px; color: #656d76;
   }
   .streak { font-size: 16px; font-weight: 700; white-space: nowrap; }
-  .streak small { font-size: 12px; }
-  .streak.long { font-size: 13px; } /* 3+ characters ("100", "139+") would run into the grid */
   .weeks { display: grid; grid-auto-flow: column; grid-template-rows: repeat(7, 13px); grid-auto-columns: 13px; gap: 3px; }
-  .cell { border-radius: 2.5px; border: 1px solid rgba(27,31,36,0.06); transition: transform 0.1s; }
-  .cell:hover { border-color: #0969da; transform: scale(1.15); }
-  .cell.future { border: 1px dashed #d1d9e0; transform: none; }
+  .cell { position: relative; border-radius: 2.5px; border: 1px solid rgba(27,31,36,0.06); }
+  .cell:hover { border-color: #0969da; }
+  .cell.future { border: 1px dashed #d1d9e0; }
+  .tip {
+    display: none; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
+    z-index: 1; pointer-events: none; white-space: nowrap; background: #fff; border: 1px solid #d1d9e0;
+    border-radius: 8px; padding: 8px 12px; font-size: 12px; color: #656d76; box-shadow: 0 4px 16px rgba(0,0,0,.1);
+  }
+  .cell:hover .tip { display: block; }
+  .tip b { color: #1f2328; font-weight: 600; margin-right: 6px; }
 </style>
 </head>
 <body>
 <div class="months">${months.map((m) => `<span style="left:${m.w * 16}px">${MONTHS[m.m]}</span>`).join("")}</div>
 <div class="grid">
-  <div class="labels"><div>Mon</div><div></div><div>Wed</div><div></div><div>Fri</div><div></div><div class="streak${text.length > 2 ? " long" : ""}" style="color:${color}">${text}<small>&#x1F525;</small></div></div>
+  <div class="labels"><div>Mon</div><div></div><div>Wed</div><div></div><div>Fri</div><div></div><div class="streak" style="color:${color}">${text}&#x1F525;</div></div>
   <div class="weeks">${cells.map(cellHTML).join("")}</div>
 </div>
 </body>
