@@ -92,8 +92,8 @@ function page(days, start, today) {
     });
     const what = c.count ? `${c.count} task${c.count > 1 ? "s" : ""} · weight ${c.score}` : "No activity";
     const level = Math.ceil((4 * c.score) / best);
-    // A bubble is ~180 px wide: centred on the 2 first or 5 last columns, it would leave a ~390 px page.
-    const side = i < 14 ? " l" : i >= 105 ? " r" : "";
+    // A bubble is ~180 px wide: centred on the 3 first or 6 last columns, it would pass the chart's sides.
+    const side = i < 21 ? " l" : i >= 98 ? " r" : "";
     return `<div class="cell${side}" tabindex="0" style="background:${COLORS[level]}"><span class="tip"><b>${what}</b> ${date}</span></div>`;
   };
 
@@ -112,7 +112,7 @@ function page(days, start, today) {
   }
   .months { position: relative; height: 20px; margin-left: var(--labels); font-size: 11px; color: #656d76; }
   .months span { position: absolute; }
-  .grid { display: flex; }
+  .grid { display: flex; width: fit-content; position: relative; }
   .labels {
     display: grid; grid-auto-rows: 13px; row-gap: 3px; align-items: center;
     width: var(--labels); flex-shrink: 0; font-size: 10px; color: #656d76;
@@ -129,8 +129,7 @@ function page(days, start, today) {
     border-radius: 8px; padding: 8px 12px; font-size: 12px; color: #656d76; box-shadow: 0 4px 16px rgba(0,0,0,.1);
   }
   .cell:hover .tip, .weeks:not(:has(.cell:hover)) .cell:focus .tip { display: block; }
-  /* Edge columns: the bubble sticks to the grid's side. With no top/bottom set, it keeps the cell's height. */
-  .weeks { position: relative; }
+  /* Edge columns: the bubble sticks to the chart's side (labels included). With no top/bottom set, it keeps the cell's height. */
   .l, .r { position: static; }
   .l .tip, .r .tip { bottom: auto; transform: translateY(calc(-100% - 7px)); }
   .l .tip { left: 0; }
