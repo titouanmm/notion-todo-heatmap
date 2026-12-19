@@ -128,8 +128,12 @@ function page(days, start, today) {
     border-radius: 8px; padding: 8px 12px; font-size: 12px; color: #656d76; box-shadow: 0 4px 16px rgba(0,0,0,.1);
   }
   .cell:hover .tip, .cell:focus .tip { display: block; } /* focus: a tap on a phone */
-  .l .tip { left: 0; transform: none; }
-  .r .tip { left: auto; right: 0; transform: none; }
+  /* Edge columns: the bubble sticks to the grid's side. With no top/bottom set, it keeps the cell's height. */
+  .weeks { position: relative; }
+  .l, .r { position: static; }
+  .l .tip, .r .tip { bottom: auto; transform: translateY(calc(-100% - 7px)); }
+  .l .tip { left: 0; }
+  .r .tip { left: auto; right: 0; }
   .tip b { color: #1f2328; font-weight: 600; margin-right: 6px; }
 </style>
 </head>
